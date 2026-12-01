@@ -33,6 +33,7 @@ jobs:
           mkdir -p _site
           cp index.html style.css script.js motion.css motion.js ritual.js _site/
           cp -R assets _site/assets
+          sed -i -E "s#(href|src)=\"(style\\.css|motion\\.css|ritual\\.js|script\\.js|motion\\.js)\"#\\1=\"\\2?v=${GITHUB_SHA}\"#g" _site/index.html
           touch _site/.nojekyll
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v4
