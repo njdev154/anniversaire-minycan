@@ -429,7 +429,7 @@ main > section:not(.hero-section)::after {
   top: 2rem;
   right: max(1.5rem, calc((100vw - 76rem) / 2));
   color: rgb(37 35 31 / 43%);
-  content: counter(chapter, decimal-leading-zero) " / 09";
+  content: counter(chapter, decimal-leading-zero) " / 08";
   font-family: var(--mono);
   font-size: 0.59rem;
   letter-spacing: 0.08em;

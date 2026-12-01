@@ -88,13 +88,11 @@ function updateCountdown() {
   }
 }
 
-function showMailScreen(celebrate) {
+function showMailScreen() {
   if (surpriseOpened) return;
   surpriseOpened = true;
   waitingScreen.hidden = true;
-  mailScreen.hidden = false;
-  document.title = "Tu as reçu un courrier";
-  if (celebrate) makeConfetti(38);
+  window.runRitual(enterExperience);
 }
 
 function makeConfetti(amount) {
@@ -115,18 +113,13 @@ function makeConfetti(amount) {
   }
 }
 
-function startExperience() {
-  mailScreen.classList.add("is-opening");
-  openEnvelope.disabled = true;
-  window.setTimeout(() => {
-    mailScreen.hidden = true;
-    experience.hidden = false;
-    document.title = "Pour Minycan Emmanuella";
-    makeConfetti(26);
-    loadMedia(document.querySelector(".hero-portrait img"));
-    initializeExperience();
-    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
-  }, 850);
+function enterExperience() {
+  experience.hidden = false;
+  document.title = "Pour Minycan";
+  makeConfetti(26);
+  loadMedia(document.querySelector(".hero-portrait img"));
+  initializeExperience();
+  window.scrollTo(0, 0);
 }
 
 function initializeExperience() {
@@ -407,7 +400,7 @@ function prepareDateLock() {
 
   choices.forEach((choice) => {
     choice.addEventListener("click", () => {
-      if (choice.dataset.date !== "04/12") {
+      if (choice.dataset.date !== "30/10") {
         choice.classList.add("is-wrong");
         feedback.textContent = "Pas cette fois, ma princesse.";
         window.setTimeout(() => choice.classList.remove("is-wrong"), 550);
@@ -441,7 +434,7 @@ function startCountdown() {
 
 const countdownTimer = startCountdown();
 
-openEnvelope.addEventListener("click", startExperience);
+
 document.querySelector("#previousMemory").addEventListener("click", () => setMemory(memoryIndex - 1));
 document.querySelector("#nextMemory").addEventListener("click", () => setMemory(memoryIndex + 1));
 document.querySelector("#flipMemory").addEventListener("click", () => {

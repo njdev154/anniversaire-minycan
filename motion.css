@@ -1,0 +1,108 @@
+/* Couche motion — Minycan. Tout est coupé si l'utilisateur réduit les animations (voir motion.js). */
+main h1:not(#x), main h2:not(#x){letter-spacing:-.032em;line-height:1}
+.childhood-photo{padding-bottom:3.2rem}
+.childhood-photo figcaption{font-size:clamp(.9rem,1.7vw,1.2rem);line-height:1.1}
+
+/* Titres animés mot par mot */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .14em;margin-bottom:-.14em}
+.wi{display:inline-block;transform:translateY(115%) rotate(5deg);transform-origin:left bottom;
+  transition:transform .95s cubic-bezier(.2,.85,.2,1);transition-delay:calc(var(--i) * 75ms)}
+.words-in .wi{transform:none}
+
+/* Bandeau défilant */
+.marquee{overflow:hidden;background:var(--rust);color:#f1ebdf;padding:.9rem 0;white-space:nowrap;
+  transform:rotate(-1.2deg) scale(1.03);margin:-1.2rem 0;position:relative;z-index:3;box-shadow:0 .6rem 1.6rem rgb(0 0 0 / 22%)}
+.marquee-track{display:inline-flex;gap:1.6rem;animation:marquee 26s linear infinite;font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,3.4vw,2rem)}
+.marquee-track i{font-style:normal;color:#d3b27e}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* Cœurs et étincelles qui montent */
+.night-surface,.peach-surface{isolation:isolate}
+.float-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.float-bit{position:absolute;left:var(--x);bottom:-2rem;font-size:var(--s);color:var(--c);opacity:0;
+  animation:drift var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes drift{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}12%{opacity:.65}88%{opacity:.4}
+  100%{transform:translate3d(var(--dx),-115vh,0) rotate(200deg);opacity:0}}
+
+/* Qualités qui flottent */
+.trait{animation:bob 4.2s ease-in-out infinite;animation-delay:calc(var(--k,0) * -.8s)}
+@keyframes bob{50%{transform:translateY(-.4rem)}}
+
+/* Lettre : paragraphes qui apparaissent un à un */
+.js-motion .letter-paper p{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.js-motion .letter-paper p.line-in{opacity:1;transform:none}
+
+/* Bouton vocal qui respire */
+.voice-play-icon{animation:ring 2.2s ease-out infinite;border-radius:50%}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgb(138 90 59 / 55%)}100%{box-shadow:0 0 0 1.1rem rgb(138 90 59 / 0%)}}
+
+/* Photos : léger zoom lent */
+.hero-portrait img,.finale-photo img{animation:kenburns 14s ease-in-out infinite alternate}
+@keyframes kenburns{to{transform:scale(1.06)}}
+
+@media (prefers-reduced-motion:reduce){
+  .marquee-track,.float-bit,.trait,.voice-play-icon,.hero-portrait img,.finale-photo img{animation:none}
+  .float-layer{display:none}
+}
+
+/* Palette bleu & marron */
+:root{--ink:#1a1f2e;--night:#0f1b33;--night-deep:#091226;--paper:#efe6d8;--paper-light:#faf5ec;--paper-deep:#d9c6a8;
+  --rust:#8a5a3b;--rust-dark:#5b3a24;--olive:#2f5d9e;--olive-dark:#1b3a6b;--gold:#d0a56a}
+main>section{isolation:isolate;overflow-x:clip}
+
+/* Photos en fond qui surgissent + surnoms */
+.bg-photo{position:absolute;z-index:-1;width:clamp(110px,22vw,260px);aspect-ratio:3/4;object-fit:cover;border:.45rem solid #faf5ec;
+  box-shadow:0 1rem 2.2rem rgb(9 18 38 / 30%);opacity:0;transform:scale(.5) rotate(var(--r));transition:transform .9s cubic-bezier(.2,1.7,.4,1),opacity .6s}
+.bg-photo.pop{opacity:.3;transform:scale(1) rotate(var(--r))}
+.nick{position:absolute;top:1.4rem;left:max(1.5rem,calc((100vw - 76rem)/2));font-family:var(--hand);font-size:clamp(1.3rem,3vw,1.9rem);color:var(--rust);
+  transform:rotate(-4deg);opacity:0;transition:opacity .8s .4s,transform .8s .4s}
+.night-surface .nick{color:var(--gold)}.nick.pop{opacity:.95;transform:rotate(-4deg) translateY(0)}
+
+/* Rituel de 10 secondes */
+.ritual{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;color:#faf5ec;text-align:center;
+  background:radial-gradient(circle at 50% 40%,#1b3a6b,#0f1b33 55%,#2b1a10);transition:opacity .9s}
+.ritual.out{opacity:0}.ritual canvas{position:absolute;inset:0;width:100%;height:100%}
+.r-photos img{position:absolute;width:clamp(70px,16vw,150px);aspect-ratio:3/4;object-fit:cover;border:.35rem solid #faf5ec;
+  box-shadow:0 .8rem 1.8rem rgb(0 0 0 / 40%);animation:rpop .8s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes rpop{from{transform:scale(0) rotate(0);opacity:0}to{transform:scale(1) rotate(var(--r));opacity:1}}
+.r-count{position:relative;font-family:var(--serif);font-size:clamp(7rem,32vw,18rem);line-height:1;color:var(--gold);text-shadow:0 0 3rem rgb(208 165 106 / 55%)}
+.r-count b{display:block;font-weight:400;animation:rnum 1s ease-out both}
+@keyframes rnum{from{transform:scale(1.6);opacity:0}25%{opacity:1}to{transform:scale(.9);opacity:.85}}
+.r-title{position:absolute;margin:0;padding:0 1.2rem;font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,8vw,5.2rem);line-height:1.1;
+  text-shadow:0 .2rem 2rem rgb(0 0 0 / 65%)}
+.r-title span{display:block}.r-title span:last-child{font-style:italic;color:var(--gold)}
+.r-title .on::after{content:"|";animation:blink .7s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.r-skip{position:absolute;right:1rem;bottom:1rem;background:none;border:1px solid rgb(250 245 236 / 40%);color:#faf5ec;padding:.5rem 1rem;border-radius:2rem;cursor:pointer}
+
+/* Portail d'ouverture (logo = yeux) */
+.portal{position:fixed;inset:0;z-index:200}.portal.open{pointer-events:none}
+.p-l,.p-r{position:absolute;top:0;bottom:0;width:50.4%;transition:transform 1.2s cubic-bezier(.77,0,.18,1) .35s;
+  background:linear-gradient(135deg,#091226,#1b3a6b 60%,#3a2415)}
+.p-l{left:0;border-right:2px solid var(--gold)}.p-r{right:0;border-left:2px solid var(--gold);background:linear-gradient(225deg,#091226,#1b3a6b 60%,#3a2415)}
+.portal.open .p-l{transform:translateX(-101%)}.portal.open .p-r{transform:translateX(101%)}
+.p-eye{position:absolute;left:50%;top:50%;width:clamp(120px,26vw,200px);aspect-ratio:1;margin:calc(clamp(120px,26vw,200px)/-2) 0 0 calc(clamp(120px,26vw,200px)/-2);
+  transition:transform 1s cubic-bezier(.6,0,.2,1),opacity .7s;animation:eyein 1s cubic-bezier(.2,1.4,.4,1) both}
+.p-eye img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--gold);position:relative}
+.p-eye span{position:absolute;inset:-14px;border-radius:50%;border:2px solid rgb(208 165 106 / 60%);animation:eyering 1.8s ease-out infinite}
+.portal.open .p-eye{transform:scale(4);opacity:0}
+@keyframes eyein{from{transform:scale(.2);opacity:0}}@keyframes eyering{to{transform:scale(1.5);opacity:0}}
+
+/* Fond « vitrine » : colonnes de photos qui défilent */
+.mosaic{position:absolute;inset:0;z-index:-1;display:flex;gap:.8rem;justify-content:center;overflow:hidden}
+.mosaic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(15 27 51 / 80%),rgb(15 27 51 / 95%))}
+.mosaic.light::after{background:linear-gradient(rgb(239 230 216 / 88%),rgb(239 230 216 / 96%))}
+.m-col{flex:1;max-width:260px;display:flex;flex-direction:column;gap:.8rem;animation:mup var(--t) linear infinite}
+.m-col:nth-child(even){animation-direction:reverse}.m-col img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:.4rem}
+@keyframes mup{to{transform:translateY(-50%)}}
+@media (max-width:700px){.m-col:nth-child(n+3){display:none}}
+
+/* Attente vivante */
+.waiting-screen{background:linear-gradient(135deg,#0f1b33,#1b3a6b 45%,#3a2415);background-size:220% 220%;animation:gshift 16s ease-in-out infinite}
+@keyframes gshift{50%{background-position:100% 100%}}
+.count-unit span.tick{animation:tickpop .55s cubic-bezier(.2,1.5,.4,1)}@keyframes tickpop{from{transform:scale(1.35);color:var(--gold)}}
+.w-logo{width:5.5rem;aspect-ratio:1;margin:0 auto 1.6rem;border-radius:50%;border:2px solid var(--gold);position:relative;animation:eyein 1s .2s both}
+.w-logo img{width:100%;height:100%;border-radius:50%;object-fit:cover}.w-logo::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid var(--gold);animation:eyering 2.4s ease-out infinite}
+.glow{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle 20rem at var(--mx,50%) var(--my,50%),rgb(208 165 106 / 13%),transparent)}
+@media (hover:none){.glow{display:none}}
+@media (prefers-reduced-motion:reduce){.m-col,.waiting-screen,.p-eye,.p-eye span,.w-logo,.w-logo::after{animation:none}.p-l,.p-r{transition-duration:.01s}}
+.waiting-screen h1:not(#x){margin-bottom:1.6rem}

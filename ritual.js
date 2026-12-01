@@ -1,0 +1,50 @@
+(() => {
+  const P = document.createElement("div"); P.className = "portal";
+  P.innerHTML = '<i class="p-l"></i><i class="p-r"></i><div class="p-eye"><span></span><img src="assets/favicon.png" alt="" /></div>';
+  document.body.append(P);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const openP = () => { P.classList.add("open"); setTimeout(() => { P.style.visibility = "hidden"; }, 1400); };
+  window.portalSwap = async (mid) => { P.style.visibility = "visible"; await wait(30); P.classList.remove("open"); await wait(1300); mid(); await wait(300); openP(); };
+  setTimeout(openP, 1700);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PH = Array.from({ length: 10 }, (_, i) => `assets/photos/moment-${String(i + 1).padStart(2, "0")}.jpg`);
+  const SPOTS = [[4,5],[70,4],[2,22],[76,22],[6,66],[72,66],[38,1],[38,80],[4,84],[72,84]];
+  const seen = (() => { try { return localStorage.getItem("ritual-seen") === "1"; } catch (e) { return false; } })();
+  window.runRitual = (done) => {
+    PH.forEach((s) => { new Image().src = s; });
+    const o = document.createElement("div"); o.className = "ritual";
+    o.innerHTML = `<canvas></canvas><div class="r-photos"></div><div class="r-count" aria-live="polite"></div><h2 class="r-title"><span></span><span></span></h2>${seen ? '<button class="r-skip" type="button">Passer</button>' : ""}`;
+    document.body.append(o);
+    const cv = o.querySelector("canvas"), cx = cv.getContext("2d"), box = o.querySelector(".r-photos"), num = o.querySelector(".r-count");
+    const cols = ["#d0a56a", "#5b8bd6", "#8a5a3b", "#faf5ec", "#2f5d9e"];
+    const W = (cv.width = innerWidth), H = (cv.height = innerHeight);
+    const ps = Array.from({ length: calm ? 0 : 140 }, () => ({ x: Math.random() * W, y: Math.random() * H, v: 1.5 + Math.random() * 3.5, r: 1 + Math.random() * 3, c: cols[(Math.random() * 5) | 0], t: Math.random() * 6 }));
+    let raf, stop = false;
+    const draw = () => {
+      cx.clearRect(0, 0, W, H);
+      ps.forEach((p) => { p.y += p.v; p.t += 0.12; if (p.y > H) { p.y = -8; p.x = Math.random() * W; }
+        cx.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(p.t)); cx.fillStyle = p.c; cx.fillRect(p.x, p.y, p.r, p.r * 2.4); });
+      if (!stop) raf = requestAnimationFrame(draw);
+    };
+    if (!calm) draw();
+    const show = (n, i) => {
+      num.innerHTML = `<b>${n}</b>`;
+      if (PH[i]) { const im = document.createElement("img"); im.src = PH[i]; im.alt = ""; const [x, y] = SPOTS[i];
+        im.style.cssText = `left:${x}%;top:${y}%;--r:${(Math.random() * 18 - 9).toFixed(1)}deg`; box.append(im); }
+    };
+    const type = (el, txt, ms) => new Promise((ok) => { let k = 0; el.classList.add("on");
+      const t = setInterval(() => { el.textContent = txt.slice(0, ++k); if (k >= txt.length) { clearInterval(t); el.classList.remove("on"); ok(); } }, ms); });
+    const finish = () => { if (stop) return; stop = true; cancelAnimationFrame(raf); try { localStorage.setItem("ritual-seen", "1"); } catch (e) {}
+      window.portalSwap(() => { o.remove(); done(); }); };
+    let n = 10; show(n, 0);
+    const tick = setInterval(async () => {
+      n--; show(n, 10 - n);
+      if (n > 0) return;
+      clearInterval(tick); await new Promise((r) => setTimeout(r, 900)); num.innerHTML = "";
+      const [a, b] = o.querySelectorAll(".r-title span");
+      await type(a, "Joyeux anniversaire,", 80); await type(b, "mon bébé d'amour", 90);
+      setTimeout(finish, 2600);
+    }, 1000);
+    const skip = o.querySelector(".r-skip"); if (skip) skip.onclick = () => { clearInterval(tick); finish(); };
+  };
+})();
