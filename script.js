@@ -62,6 +62,8 @@ const petitesFolies = [
   "clin-oeil-05.jpg",
 ];
 
+if (window.TEXTES && TEXTES.notes) souvenirs.forEach((m, i) => { if (TEXTES.notes[i]) m.note = TEXTES.notes[i]; });
+
 let memoryIndex = 0;
 let playIndex = 0;
 let voiceMessage;
@@ -279,7 +281,7 @@ function setMemory(index) {
     `Souvenir ${memoryIndex + 1} sur ${souvenirs.length} de Minycan`,
   );
   document.querySelector("#memoryNote").textContent = memory.note;
-  document.querySelector("#memoryLabel").textContent = `Un petit instant à garder · ${String(memoryIndex + 1).padStart(2, "0")}`;
+  document.querySelector("#memoryLabel").textContent = `${(window.TEXTES && TEXTES.labelSouvenir) || "Un petit instant à garder"} · ${String(memoryIndex + 1).padStart(2, "0")}`;
   document.querySelector("#memoryCount").innerHTML =
     `${String(memoryIndex + 1).padStart(2, "0")} <i>/</i> ${String(souvenirs.length).padStart(2, "0")}`;
   updateGalleryThumbnails(document.querySelector("#memoryThumbnails"), memoryIndex);

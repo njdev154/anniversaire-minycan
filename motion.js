@@ -80,7 +80,7 @@
   const P = (n) => `assets/photos/moment-${n}.jpg`;
   const plan = { portrait: [["03", "2%", "55%", "8"]], "depuis-le-debut": [["05", "80%", "5%", "-7"]], souvenirs: [["09", "-3%", "40%", "-9"], ["01", "84%", "60%", "7"]],
     "petites-folies": [["07", "82%", "8%", "8"]], lettre: [["10", "-4%", "30%", "-8"], ["04", "86%", "65%", "6"]], voix: [["06", "4%", "58%", "-6"]], final: [["08", "-3%", "10%", "7"]] };
-  const nicks = { accueil: "mon bébé d'amour", portrait: "ma princesse", "depuis-le-debut": "ma précieuse", souvenirs: "ma vie", "petites-folies": "mon gros bébé", lettre: "ma maman", voix: "mon bébé", final: "mon amour" };
+  const nicks = Object.assign({ accueil: "mon bébé d'amour", portrait: "ma princesse", "depuis-le-debut": "ma précieuse", souvenirs: "ma vie", "petites-folies": "mon gros bébé", lettre: "ma maman", voix: "mon bébé", final: "mon amour" }, (window.TEXTES && TEXTES.surnoms) || {});
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.querySelectorAll(".bg-photo,.nick").forEach((x) => x.classList.add("pop")); io.unobserve(e.target); } }), { threshold: 0.2 });
   document.querySelectorAll("main > section").forEach((s) => {
     (plan[s.id] || []).forEach(([n, x, y, r]) => { const im = document.createElement("img"); im.className = "bg-photo"; im.src = P(n); im.alt = ""; im.loading = "lazy";
@@ -106,4 +106,16 @@
     const s = document.getElementById("seconds"); if (s) new MutationObserver(() => { s.classList.remove("tick"); void s.offsetWidth; s.classList.add("tick"); }).observe(s, { childList: true, characterData: true, subtree: true }); }
   if (matchMedia("(hover:hover)").matches) { const g = document.createElement("div"); g.className = "glow"; document.body.append(g);
     addEventListener("pointermove", (e) => { g.style.setProperty("--mx", e.clientX + "px"); g.style.setProperty("--my", e.clientY + "px"); }, { passive: true }); }
+})();
+
+// Cœur fait de photos : les photos viennent se placer une à une
+(() => {
+  const stage = document.getElementById("heartStage"); if (!stage) return;
+  const cols = 15, rows = 14, f = [...Array.from({ length: 10 }, (_, i) => `moment-${String(i + 1).padStart(2, "0")}`), ...Array.from({ length: 5 }, (_, i) => `clin-oeil-0${i + 1}`)]; let k = 0;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const x = ((c + 0.5) / cols) * 2.6 - 1.3, y = 1.25 - ((r + 0.5) / rows) * 2.5; if ((x * x + y * y - 1) ** 3 - x * x * y ** 3 > 0) continue;
+    const im = document.createElement("img"); im.src = `assets/photos/${f[(k * 7) % f.length]}.jpg`; im.alt = ""; im.loading = "lazy"; k++;
+    im.style.cssText = `left:${(c / cols) * 100}%;top:${(r / rows) * 100}%;width:${100 / cols}%;height:${100 / rows}%;--dx:${((Math.random() - 0.5) * 300) | 0}%;--dy:${((Math.random() - 0.5) * 300) | 0}%;--rr:${((Math.random() - 0.5) * 360) | 0}deg;--dl:${(Math.random() * 1.4).toFixed(2)}s`;
+    stage.append(im); }
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { stage.classList.add("built"); setTimeout(() => stage.classList.add("beat"), 2800); o.disconnect(); } }, { threshold: 0.4 }).observe(stage);
 })();
