@@ -132,3 +132,7 @@ main>section{isolation:isolate;overflow-x:clip}
 @media (max-width:900px){#accueil h1:not(#x){font-size:clamp(2rem,8.4vw,4rem);overflow-wrap:anywhere}}
 @media (min-width:701px) and (max-width:900px){#accueil h1:not(#x){font-size:clamp(1.8rem,5.6vw,3rem)}}
 @media (min-width:901px){#accueil h1:not(#x){font-size:clamp(2.6rem,5vw,5rem)}}
+.video-number,.back-mark{display:none}
+
+.waiting-screen{animation:none!important}
+.heart-stage img,.m-col img,.bg-photo{content-visibility:auto;decoding:async}

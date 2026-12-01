@@ -7,10 +7,10 @@
   window.portalSwap = async (mid) => { P.style.visibility = "visible"; await wait(30); P.classList.remove("open"); await wait(1300); mid(); await wait(300); openP(); };
   setTimeout(openP, 1700);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const PH = Array.from({ length: 10 }, (_, i) => `assets/photos/moment-${String(i + 1).padStart(2, "0")}.jpg`);
+  const PH = Array.from({ length: 10 }, (_, i) => `assets/thumbs/moment-${String(i + 1).padStart(2, "0")}.jpg`);
   const SPOTS = [[4,5],[70,4],[2,22],[76,22],[6,66],[72,66],[38,1],[38,80],[4,84],[72,84]];
   const FONT = { A:"010101111101101",B:"110101110101110",C:"011100100100011",D:"110101101101110",E:"111100110100111",F:"111100110100100",G:"011100101101011",H:"101101111101101",I:"111010010010111",J:"001001001101010",K:"101101110101101",L:"100100100100111",M:"101111111101101",N:"110101101101101",O:"010101101101010",P:"110101110100100",Q:"010101101111011",R:"110101110101101",S:"011100010001110",T:"111010010010010",U:"101101101101111",V:"101101101101010",W:"101101111111101",X:"101101010101101",Y:"101101010010010",Z:"111001010100111" };
-  const TILES = [...PH, ...Array.from({ length: 5 }, (_, i) => `assets/photos/clin-oeil-0${i + 1}.jpg`)];
+  const TILES = [...PH, ...Array.from({ length: 5 }, (_, i) => `assets/thumbs/clin-oeil-0${i + 1}.jpg`)];
   const seen = (() => { try { return localStorage.getItem("ritual-seen") === "1"; } catch (e) { return false; } })();
   window.runRitual = (done) => {
     PH.forEach((s) => { new Image().src = s; });
@@ -18,14 +18,17 @@
     o.innerHTML = `<canvas></canvas><div class="r-photos"></div><div class="r-count" aria-live="polite"></div><h2 class="r-title"><span></span><span></span></h2>${seen ? '<button class="r-skip" type="button">Passer</button>' : ""}`;
     document.body.append(o);
     const cv = o.querySelector("canvas"), cx = cv.getContext("2d"), box = o.querySelector(".r-photos"), num = o.querySelector(".r-count");
-    const cols = ["#d0a56a", "#5b8bd6", "#8a5a3b", "#faf5ec", "#2f5d9e"];
+    const cols = ["#f2d28a", "#ffffff", "#8fb4f0", "#d9a066"];
+    const sprites = cols.map((c) => { const s = document.createElement("canvas"); s.width = s.height = 48; const g = s.getContext("2d"), q = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+      q.addColorStop(0, c); q.addColorStop(0.18, c + "cc"); q.addColorStop(1, "#0000"); g.fillStyle = q; g.fillRect(0, 0, 48, 48); g.fillStyle = c; g.beginPath();
+      g.moveTo(24, 0); g.quadraticCurveTo(26, 22, 48, 24); g.quadraticCurveTo(26, 26, 24, 48); g.quadraticCurveTo(22, 26, 0, 24); g.quadraticCurveTo(22, 22, 24, 0); g.fill(); return s; });
     const W = (cv.width = innerWidth), H = (cv.height = innerHeight);
-    const ps = Array.from({ length: calm ? 0 : 140 }, () => ({ x: Math.random() * W, y: Math.random() * H, v: 1.5 + Math.random() * 3.5, r: 1 + Math.random() * 3, c: cols[(Math.random() * 5) | 0], t: Math.random() * 6 }));
+    const ps = Array.from({ length: calm ? 0 : innerWidth < 700 ? 70 : 110 }, () => ({ x: Math.random() * W, y: Math.random() * H, v: 0.6 + Math.random() * 2, d: (Math.random() - 0.5) * 0.6, z: 5 + Math.random() * 16, s: sprites[(Math.random() * 4) | 0], t: Math.random() * 6, f: 0.06 + Math.random() * 0.1 }));
     let raf, stop = false;
     const draw = () => {
       cx.clearRect(0, 0, W, H);
-      ps.forEach((p) => { p.y += p.v; p.t += 0.12; if (p.y > H) { p.y = -8; p.x = Math.random() * W; }
-        cx.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(p.t)); cx.fillStyle = p.c; cx.fillRect(p.x, p.y, p.r, p.r * 2.4); });
+      ps.forEach((p) => { p.y += p.v; p.x += p.d; p.t += p.f; if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
+        const k = Math.max(0.08, Math.abs(Math.sin(p.t))); cx.globalAlpha = 0.25 + 0.75 * k; const z = p.z * (0.4 + 0.9 * k); cx.drawImage(p.s, p.x - z / 2, p.y - z / 2, z, z); });
       if (!stop) raf = requestAnimationFrame(draw);
     };
     if (!calm) draw();

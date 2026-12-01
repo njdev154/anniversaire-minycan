@@ -35,15 +35,14 @@ window.TEXTES = {
 
   // ---- partie : souvenirs ----
   souvenirs_23: "",
-  souvenirs_24:
-    "Quelques souvenirs de cette.<br/><em>magnifique personne.</em>",
+  souvenirs_24: "Quelques souvenirs de cette<br/><em>magnifique personne.</em>",
   souvenirs_25: "",
   souvenirs_26: "Un mot pour toi",
   souvenirs_27: "Joyeux<br/>Anniversaire.",
 
   // ---- partie : petites-folies ----
   petites_folies_28: "Parce qu'il y a aussi ça",
-  petites_folies_29: "Coté folieee<br/><em>arrrcctivéééé.</em>",
+  petites_folies_29: "Côté folieee<br/><em>arrrcctivéééé.</em>",
   petites_folies_30:
     "Garde toujours cette folie qui te rend unique et ce magnifique sourire qui te rend encore plus belle et sexyyy",
   petites_folies_31: "",
@@ -107,11 +106,15 @@ window.TEXTES = {
   voix_63: "Écouter mon message",
   voix_64: "",
 
+  // ---- partie : le cœur de photos ----
+  coeur_titre: "Aucune personne ne pourra briser ce <em>cœur</em>",
+  coeur_texte: "",
+
   // ---- partie : final ----
   final_65: "Aujourd'hui, c'est une nouvelle page de vie qui s'ouvre.",
   final_66: "Joyeux anniversaire à toi ma<br/><em>VIE.</em>",
   final_67:
-    "Je te souhaite une année à la hauteur de la belle personne que tu es. Garde toujours cette folie qui te caractérise, ce magnifique sourire qui illumine ton visage et ton front et ce charme excitanttt qui te rend si belle. Continue de croire en toi, d'oser, de grandir et de poursuivre tes rêves. Même dans les jours difficiles, n'abandonne jamais la valeur que tu portes en toi  et je serai toujours la pour toi mon amour. Encore JOYEUX ANNIVERSAIRE A TOI.",
+    "Je te souhaite une année à la hauteur de la belle personne que tu es. Garde toujours cette folie qui te caractérise, ce magnifique sourire qui illumine ton visage et ton front et ce charme excitanttt qui te rend si belle. Continue de croire en toi, d'oser, de grandir et de poursuivre tes rêves. Même dans les jours difficiles, n'abandonne jamais la valeur que tu portes en toi et je serai toujours là pour toi mon amour. Encore JOYEUX ANNIVERSAIRE À TOI.",
   final_68: "JE T'AIME TRES TRES FORT.",
 
   // ---- partie : page ----
@@ -120,17 +123,20 @@ window.TEXTES = {
   // ---- mots sous les 10 photos (une phrase par photo, dans l'ordre) ----
   notes: [
     "Je ne sais pas ce que l'avenir nous réserve, mais je sais que ma vie est plus belle depuis que tu en fais partie.",
-    "Tema le decalage et ce magnifique sourire.",
-    "La prémière photo de toi que tu m'as envoyé et qui m'a fait banderr.",
+    "Tema le décalage et ce magnifique sourire.",
+    "La première photo de toi que tu m'as envoyée et qui m'a fait banderr.",
     "Un regard excitant qui donne envie de te croquerr.",
     "Tu es l'une des plus belles choses que la vie m'ait offertes.",
     "Tu es une partie de mon bonheur que je ne veux jamais perdre",
     "Merci d'être née mon amour. Le monde est plus beau avec toi et ma vie aussi.",
     "Je voudrais que tu sois toujours fière de la femme que tu deviens. Moi je le suis déjà.",
-    "Ne doutes jamais de ta valeur mon amour.",
+    "Ne doute jamais de ta valeur mon amour.",
     "JE T'AIME ENORMEMENTTTTTTTTTT MA VIE.",
   ],
   labelSouvenir: "Joyeux anniversaire",
+
+  // ---- le bandeau qui défile sous l'accueil ----
+  bandeau: ["Ma princesse", "Mon gros bébé", "Ma vie", "Mon amour"],
 
   // ---- les surnoms affichés dans chaque partie ----
   surnoms: {
